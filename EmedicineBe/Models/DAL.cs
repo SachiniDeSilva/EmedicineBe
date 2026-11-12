@@ -37,5 +37,31 @@ namespace EmedicineBe.Models
 
             return response;
         }
+        public Response Login(Users users, SqlConnection connection)
+        {
+            SqlDataAdapter da = new SqlDataAdapter("sp_Login", connection);
+            da.SelectCommand.CommandType = CommandType.StoredProcedure;
+            da.SelectCommand.Parameters.AddWithValue("@Email", users.Email);
+            da.SelectCommand.Parameters.AddWithValue("@Password", users.Password);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            Response response = new Response();
+            if(dt.Rows.Count > 0) 
+            { 
+                response.StarusCode = 200;
+                response.StatusMessage = "User is Valid";
+            }
+            else
+            {
+            
+                response.StarusCode = 100;
+                response.StatusMessage = "User is inValid";
+            
+            }
+            return response;
+
+        }
+
     }
+        
 }

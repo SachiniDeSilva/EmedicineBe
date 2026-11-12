@@ -17,12 +17,21 @@ namespace EmedicineBe.Controllers
         [HttpPost]
         [Route("Registration")]
         public Response register(Users.users)
-            {
+        {
             Response response = new Response();
+            DAL dal = new DAL();
             SqlConnection connection = new SqlConnection(_configuration.GetConnectionString("EMedCS").ToString());
+            response = dal.register(users, connection);
 
 
             return response;
 
+        }
+        [HttpPost]
+        [Route("Login")]
+        public Response login(int id) {
+            DAL dal = new DAL();
+            SQLConnection connection = new SqlConnection(_configuration.GetConnectionString("EMedCS").ToString());
+        }
         }
 }
